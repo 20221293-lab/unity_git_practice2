@@ -1,11 +1,15 @@
 using UnityEngine;
 
+
 public class PlayerController : MonoBehaviour
 {
     public float speed = 10f; //public 외부공용, private 비공개
     public GameObject BulletPrefab;
     public float BulletSpeed = 400f;
 
+
+    Rigidbody2D rb;
+    Animator centerani;
     //int[] scores = new int[5];
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -32,6 +36,7 @@ public class PlayerController : MonoBehaviour
         //Debug.Log(scores[2]);
         //Debug.Log(scores[3]);
         //Debug.Log(scores[4]);
+        centerani = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -42,6 +47,9 @@ public class PlayerController : MonoBehaviour
 
         Vector3 direction = new Vector3(x, y, 0);
         transform.position += direction.normalized * speed * Time.deltaTime;
+
+        float moveX = Input.GetAxisRaw("Horizontal");
+        centerani.SetFloat("MoveX", moveX);
 
         if(Input.GetKeyDown(KeyCode.Space))
         {

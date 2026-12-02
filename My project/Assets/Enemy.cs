@@ -3,7 +3,9 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     float health = 50.0f;
+    float moveSpeed = 3f;
 
+    public GameObject explosionPrefab;
 
     private void TakeDamege(int value)
     {
@@ -26,6 +28,7 @@ public class Enemy : MonoBehaviour
     {
         //EventManager.RunEnemyDieEvent();
         Destroy(this.gameObject);
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
 
     }
 
@@ -59,6 +62,6 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        transform.Translate(Vector3.down * moveSpeed * Time.deltaTime);
     }
 }
